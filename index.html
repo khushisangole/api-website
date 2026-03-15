@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+height:100vh;
+background:linear-gradient(to top,#74b9ff,#dfe6e9);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Weather Card */
+
+.container{
+text-align:center;
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+width:350px;
+z-index:10;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.search-box{
+margin-bottom:20px;
+}
+
+input{
+padding:10px;
+width:70%;
+border-radius:5px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#0984e3;
+color:white;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#0652dd;
+}
+
+.weather-card{
+margin-top:20px;
+}
+
+#temperature{
+font-size:30px;
+font-weight:bold;
+}
+
+/* Cloud design */
+
+.cloud{
+position:absolute;
+background:white;
+border-radius:50px;
+opacity:0.8;
+}
+
+.cloud:before,
+.cloud:after{
+content:'';
+position:absolute;
+background:white;
+border-radius:50%;
+}
+
+/* Cloud 1 */
+
+.cloud1{
+width:200px;
+height:60px;
+top:80px;
+left:-200px;
+animation:moveClouds 40s linear infinite;
+}
+
+.cloud1:before{
+width:100px;
+height:80px;
+top:-40px;
+left:20px;
+}
+
+.cloud1:after{
+width:120px;
+height:100px;
+top:-50px;
+left:80px;
+}
+
+/* Cloud 2 */
+
+.cloud2{
+width:250px;
+height:70px;
+top:200px;
+left:-250px;
+animation:moveClouds 55s linear infinite;
+}
+
+/* Cloud 3 */
+
+.cloud3{
+width:180px;
+height:50px;
+top:350px;
+left:-180px;
+animation:moveClouds 35s linear infinite;
+}
+
+/* Cloud Animation */
+
+@keyframes moveClouds{
+
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(2000px);
+}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- Clouds -->
+
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="cloud cloud3"></div>
+
+
+<!-- Weather App -->
+
+<div class="container">
+
+<h1>☁ Weather App</h1>
+
+<div class="search-box">
+<input type="text" id="locationInput" placeholder="Enter city name">
+<button onclick="getWeather()">Search</button>
+</div>
+
+<div class="weather-card">
+
+<h2 id="city"></h2>
+
+<img id="icon">
+
+<p id="temperature"></p>
+
+<p id="condition"></p>
+
+</div>
+
+</div>
+
+
+<script>
+
+async function getWeather(){
+
+let location = document.getElementById("locationInput").value;
+
+let apiUrl = `http://api.weatherapi.com/v1/current.json?key=1097e7eea1184981962114149261503&q=${location}&aqi=yes`;
+
+try{
+
+let response = await fetch(apiUrl);
+
+let data = await response.json();
+
+document.getElementById("city").innerText =
+data.location.name + ", " + data.location.country;
+
+document.getElementById("temperature").innerText =
+data.current.temp_c + "°C";
+
+document.getElementById("condition").innerText =
+data.current.condition.text;
+
+document.getElementById("icon").src =
+data.current.condition.icon;
+
+}
+
+catch(error){
+
+alert("Location not found");
+
+}
+
+}
+
+</script>
+
+
+</body>
+</html>
